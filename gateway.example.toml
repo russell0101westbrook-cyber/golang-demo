@@ -1,0 +1,19 @@
+# Address where the gateway listens for client traffic.
+listen = "127.0.0.1:8080"
+# Per-upstream request timeout in milliseconds.
+request_timeout_ms = 30000
+
+[rate_limit]
+enabled = true
+requests_per_window = 120
+window_seconds = 60
+
+[[routes]]
+prefix = "/api"
+upstream = "http://127.0.0.1:9000"
+strip_prefix = true
+
+[[routes]]
+prefix = "/static"
+upstream = "http://127.0.0.1:9001"
+strip_prefix = false
